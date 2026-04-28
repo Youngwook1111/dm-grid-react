@@ -47,6 +47,8 @@ export function SalesGrid() {
       rows={rows}
       getRowId={(row) => row.id}
       columnReorderable
+      pagination
+      pageSize={25}
       virtualized
       height={360}
       rowHeight={40}

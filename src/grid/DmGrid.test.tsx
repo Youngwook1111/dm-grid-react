@@ -343,6 +343,69 @@ describe("DmGrid", () => {
     expect(screen.queryByText("Region 99")).not.toBeInTheDocument();
   });
 
+  it("paginates rows and moves between pages", () => {
+    render(
+      <DmGrid
+        columns={[
+          { field: "region", headerName: "Region" },
+          { field: "revenue", headerName: "Revenue" },
+        ]}
+        rows={[
+          { id: 1, region: "Seoul", revenue: 1200 },
+          { id: 2, region: "Busan", revenue: 860 },
+          { id: 3, region: "Incheon", revenue: 640 },
+        ]}
+        getRowId={(row) => row.id}
+        pagination
+        pageSize={2}
+      />,
+    );
+
+    expect(screen.getByText("Seoul")).toBeInTheDocument();
+    expect(screen.getByText("Busan")).toBeInTheDocument();
+    expect(screen.queryByText("Incheon")).not.toBeInTheDocument();
+    expect(screen.getByText("1-2 of 3 rows")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+
+    expect(screen.queryByText("Seoul")).not.toBeInTheDocument();
+    expect(screen.queryByText("Busan")).not.toBeInTheDocument();
+    expect(screen.getByText("Incheon")).toBeInTheDocument();
+    expect(screen.getByText("3-3 of 3 rows")).toBeInTheDocument();
+  });
+
+  it("changes the page size from pagination controls", () => {
+    render(
+      <DmGrid
+        columns={[
+          { field: "region", headerName: "Region" },
+          { field: "revenue", headerName: "Revenue" },
+        ]}
+        rows={[
+          { id: 1, region: "Seoul", revenue: 1200 },
+          { id: 2, region: "Busan", revenue: 860 },
+          { id: 3, region: "Incheon", revenue: 640 },
+        ]}
+        getRowId={(row) => row.id}
+        pagination
+        pageSize={1}
+        pageSizeOptions={[1, 2]}
+      />,
+    );
+
+    expect(screen.getByText("Seoul")).toBeInTheDocument();
+    expect(screen.queryByText("Busan")).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Rows per page"), {
+      target: { value: "2" },
+    });
+
+    expect(screen.getByText("Seoul")).toBeInTheDocument();
+    expect(screen.getByText("Busan")).toBeInTheDocument();
+    expect(screen.queryByText("Incheon")).not.toBeInTheDocument();
+    expect(screen.getByText("1-2 of 3 rows")).toBeInTheDocument();
+  });
+
   it("marks the header as sticky so columns stay visible while scrolling", () => {
     render(
       <DmGrid

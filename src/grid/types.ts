@@ -20,6 +20,9 @@ export type DmGridProps<TRow extends Record<string, unknown>> = {
   selectedRowId?: string | number;
   onSelectedRowIdChange?: (rowId: string | number, row: TRow) => void;
   columnReorderable?: boolean;
+  pagination?: boolean;
+  pageSize?: number;
+  pageSizeOptions?: number[];
   virtualized?: boolean;
   height?: number;
   rowHeight?: number;

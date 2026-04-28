@@ -20,6 +20,9 @@
 | `selectedRowId`         | `string \| number`                 | 선택된 행 ID                  |
 | `onSelectedRowIdChange` | `(rowId, row) => void`             | 행 선택 변경 콜백             |
 | `columnReorderable`     | `boolean`                          | 헤더 드래그 기반 컬럼 이동    |
+| `pagination`            | `boolean`                          | 클라이언트 페이징 활성화      |
+| `pageSize`              | `number`                           | 페이지당 행 수                |
+| `pageSizeOptions`       | `number[]`                         | 페이지 크기 선택 옵션         |
 | `virtualized`           | `boolean`                          | 가상 스크롤 활성화            |
 | `height`                | `number`                           | 가상 스크롤 컨테이너 높이     |
 | `rowHeight`             | `number`                           | 가상 스크롤용 고정 행 높이    |

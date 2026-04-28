@@ -133,7 +133,7 @@ export function ExampleApp() {
       </section>
 
       <section className="example-layout">
-        <div>
+        <div className="example-grid-panel">
           <h2>Grid</h2>
           <DmGrid
             columns={columns}
@@ -143,8 +143,11 @@ export function ExampleApp() {
             selectedRowId={selectedRowId}
             onSelectedRowIdChange={setSelectedRowId}
             columnReorderable
+            pagination
+            pageSize={25}
+            pageSizeOptions={[10, 25, 50]}
             virtualized
-            height={360}
+            height={520}
             rowHeight={40}
           />
         </div>

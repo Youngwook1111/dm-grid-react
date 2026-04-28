@@ -1,0 +1,25 @@
+# Source and tests
+src/
+examples/
+*.test.ts
+*.test.tsx
+
+# Local development configuration
+AGENTS.md
+CHECKLIST.md
+index.html
+eslint.config.js
+vite.config.ts
+vitest.config.ts
+tsconfig.json
+tsconfig.build.json
+.prettierrc.json
+.prettierignore
+
+# Install, coverage, and build artifacts
+node_modules/
+coverage/
+*.tgz
+
+# OS/editor files
+.DS_Store
